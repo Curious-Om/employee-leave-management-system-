@@ -1,0 +1,61 @@
+<%-- 
+  ============================================================
+  FILE:    Site.Master
+  PURPOSE: Master Page – acts as a shared layout template for
+           all content pages (Dashboard, ApplyLeave, LeaveStatus).
+           Contains the common HTML head, header, navigation
+           bar, and footer so they are not repeated in every
+           page.  Each content page fills in the
+           "MainContent" placeholder.
+  ============================================================
+--%>
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="EmployeeLeaveManagementSystem.SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employee Leave Management System</title>
+
+    <!-- Link to our custom stylesheet -->
+    <link href="CSS/style.css" rel="stylesheet" type="text/css" />
+
+    <!-- Allow each page to inject extra head content if needed -->
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+
+        <!-- =============== SITE HEADER =============== -->
+        <div class="site-header">
+            <h1>Employee Leave Management System</h1>
+        </div>
+
+        <!-- =============== NAVIGATION BAR =============== -->
+        <!-- Visible only when the user is logged in -->
+        <asp:Panel ID="pnlNavBar" runat="server" CssClass="nav-bar">
+            <a href="Dashboard.aspx">🏠 Dashboard</a>
+            <a href="ApplyLeave.aspx">📝 Apply Leave</a>
+            <a href="LeaveStatus.aspx">📋 Leave Status</a>
+            <asp:LinkButton ID="lnkLogout" runat="server"
+                OnClick="lnkLogout_Click"
+                CssClass="nav-link"
+                Style="color:#ffffff; text-decoration:none; margin-left:18px;">
+                🚪 Logout
+            </asp:LinkButton>
+        </asp:Panel>
+
+        <!-- =============== MAIN CONTENT AREA =============== -->
+        <div class="content-wrapper">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </div>
+
+        <!-- =============== FOOTER =============== -->
+        <div class="site-footer">
+            &copy; 2026 Employee Leave Management System &mdash; College Assignment Project
+        </div>
+
+    </form>
+</body>
+</html>

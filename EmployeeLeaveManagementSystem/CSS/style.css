@@ -1,0 +1,317 @@
+/*
+  ============================================================
+  FILE:    style.css
+  PURPOSE: Provides a clean, professional look for every page
+           in the Employee Leave Management System.
+           Covers: layout, header, navigation, forms, buttons,
+           tables (GridView), and responsive basics.
+  ============================================================
+*/
+
+/* -------------------------------------------------------
+   1. CSS RESET & BASE STYLES
+   Remove default browser spacing and set a consistent
+   font across all elements.
+   ------------------------------------------------------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    color: #333333;
+    line-height: 1.6;
+}
+
+/* -------------------------------------------------------
+   2. HEADER / BANNER
+   A dark blue strip at the top of every page with the
+   application title.
+   ------------------------------------------------------- */
+.site-header {
+    background-color: #1a3a5c;
+    color: #ffffff;
+    padding: 18px 30px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.site-header h1 {
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* -------------------------------------------------------
+   3. NAVIGATION BAR
+   Horizontal link bar below the header; only visible
+   on pages after login.
+   ------------------------------------------------------- */
+.nav-bar {
+    background-color: #24537a;
+    padding: 10px 30px;
+    text-align: center;
+}
+
+.nav-bar a {
+    color: #ffffff;
+    text-decoration: none;
+    margin: 0 18px;
+    font-size: 15px;
+    padding: 6px 14px;
+    border-radius: 4px;
+    transition: background-color 0.25s ease;
+}
+
+.nav-bar a:hover {
+    background-color: #1a3a5c;
+}
+
+/* -------------------------------------------------------
+   4. MAIN CONTENT WRAPPER
+   Centers and constrains page content to a readable width.
+   ------------------------------------------------------- */
+.content-wrapper {
+    max-width: 900px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* -------------------------------------------------------
+   5. PAGE TITLES
+   ------------------------------------------------------- */
+.page-title {
+    font-size: 22px;
+    color: #1a3a5c;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+/* -------------------------------------------------------
+   6. FORM STYLES
+   Consistent layout for all input forms (Login, Apply Leave).
+   ------------------------------------------------------- */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #444444;
+    font-size: 14px;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="date"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cccccc;
+    border-radius: 5px;
+    font-size: 14px;
+    transition: border-color 0.25s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #1a3a5c;
+    outline: none;
+    box-shadow: 0 0 4px rgba(26, 58, 92, 0.2);
+}
+
+.form-group textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+/* -------------------------------------------------------
+   7. BUTTONS
+   Primary action button (Submit / Login) styling.
+   ------------------------------------------------------- */
+.btn-primary {
+    background-color: #1a3a5c;
+    color: #ffffff;
+    border: none;
+    padding: 12px 30px;
+    font-size: 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+}
+
+.btn-primary:hover {
+    background-color: #14304d;
+}
+
+.btn-danger {
+    background-color: #c0392b;
+    color: #ffffff;
+    border: none;
+    padding: 10px 24px;
+    font-size: 14px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.25s ease;
+}
+
+.btn-danger:hover {
+    background-color: #a93226;
+}
+
+/* -------------------------------------------------------
+   8. MESSAGES (Success / Error)
+   ------------------------------------------------------- */
+.msg-success {
+    color: #27ae60;
+    font-weight: 600;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.msg-error {
+    color: #c0392b;
+    font-weight: 600;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+/* -------------------------------------------------------
+   9. GRIDVIEW / TABLE STYLES
+   Used on the Leave Status page to display records.
+   ------------------------------------------------------- */
+.grid-view {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+    font-size: 14px;
+}
+
+.grid-view th {
+    background-color: #1a3a5c;
+    color: #ffffff;
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 600;
+}
+
+.grid-view td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #e8e8e8;
+}
+
+.grid-view tr:nth-child(even) {
+    background-color: #f8f9fa;
+}
+
+.grid-view tr:hover {
+    background-color: #eaf0f6;
+}
+
+/* Status badges inside the grid */
+.status-pending {
+    color: #e67e22;
+    font-weight: 600;
+}
+
+.status-approved {
+    color: #27ae60;
+    font-weight: 600;
+}
+
+.status-rejected {
+    color: #c0392b;
+    font-weight: 600;
+}
+
+/* -------------------------------------------------------
+   10. LOGIN PAGE – CENTERED CARD
+   ------------------------------------------------------- */
+.login-container {
+    max-width: 420px;
+    margin: 80px auto;
+    padding: 35px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.login-container .page-title {
+    text-align: center;
+}
+
+/* -------------------------------------------------------
+   11. DASHBOARD WELCOME BOX
+   ------------------------------------------------------- */
+.welcome-box {
+    background-color: #eaf4fb;
+    border-left: 5px solid #1a3a5c;
+    padding: 20px 24px;
+    border-radius: 4px;
+    margin-bottom: 24px;
+    font-size: 16px;
+}
+
+.welcome-box strong {
+    color: #1a3a5c;
+}
+
+/* Quick-link cards on dashboard */
+.dashboard-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.dashboard-links a {
+    flex: 1;
+    min-width: 200px;
+    padding: 22px 18px;
+    background-color: #1a3a5c;
+    color: #ffffff;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 500;
+    transition: transform 0.2s ease, background-color 0.25s ease;
+}
+
+.dashboard-links a:hover {
+    background-color: #14304d;
+    transform: translateY(-2px);
+}
+
+/* -------------------------------------------------------
+   12. FOOTER
+   ------------------------------------------------------- */
+.site-footer {
+    text-align: center;
+    padding: 16px;
+    color: #888888;
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+/* -------------------------------------------------------
+   13. VALIDATOR STYLES
+   ASP.NET validation controls use this class by default.
+   ------------------------------------------------------- */
+.validation-error {
+    color: #c0392b;
+    font-size: 13px;
+    display: block;
+    margin-top: 4px;
+}
